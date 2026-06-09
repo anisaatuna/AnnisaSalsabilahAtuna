@@ -1,0 +1,361 @@
+<div class="content-wrapper">
+  <div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-2">Pembuatan Surat Tugas</h4>
+
+    <div class="row">
+      <!-- KIRI: FORM -->
+      <div class="col-lg-4 mb-4">
+        <div class="card">
+          <h5 class="card-header">Form Data Surat</h5>
+          <div class="card-body">
+            <form id="formSurat">
+              <div class="mb-3">
+                <label class="form-label">Nomor Surat</label>
+                <input type="text" name="nomor" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Tanggal Surat</label>
+                <input
+                  type="date"
+                  name="tanggal"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Daftar Petugas</label>
+                <div id="petugas-wrapper">
+                  <div class="row g-2 mb-2 petugas-item">
+                    <div class="col-6">
+                      <input
+                        type="text"
+                        name="nama_nip[]"
+                        class="form-control"
+                        placeholder="Nama / NIP"
+                      />
+                    </div>
+                    <div class="col-3">
+                      <input
+                        type="text"
+                        name="pangkat[]"
+                        class="form-control"
+                        placeholder="Pangkat / Gol"
+                      />
+                    </div>
+                    <div class="col-3">
+                      <input
+                        type="text"
+                        name="jabatan[]"
+                        class="form-control"
+                        placeholder="Jabatan"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-secondary"
+                  onclick="addPetugas()"
+                >
+                  + Tambah Petugas
+                </button>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Isi Tugas</label>
+                <textarea
+                  name="isi"
+                  class="form-control"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Lokasi</label>
+                <input type="text" name="lokasi" class="form-control" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Volume</label>
+                <input type="text" name="volume" class="form-control" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Waktu Pelaksanaan</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input
+                      type="date"
+                      name="mulai"
+                      class="form-control"
+                      placeholder="Mulai"
+                    />
+                  </div>
+                  <div class="col-6">
+                    <input
+                      type="date"
+                      name="selesai"
+                      class="form-control"
+                      placeholder="Selesai"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">DI I (Biaya)</label>
+                <input type="text" name="di1" class="form-control" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">DI II (Biaya)</label>
+                <input type="text" name="di2" class="form-control" />
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANAN: PREVIEW -->
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body" style="background: #fff; min-height: 500px">
+            <div
+              id="previewSurat"
+              style="font-family: 'Times New Roman'; color: #000"
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 20px;
+                  border-bottom: 3px double #000;
+                  padding-bottom: 10px;
+                  margin-bottom: 15px;
+                "
+              >
+                <img
+                  src="./assets/surat/logo_bpn.png"
+                  alt="Logo ATR/BPN"
+                  style="height: 80px"
+                />
+                <div style="text-align: center; width: 100%">
+                  <h3
+                    style="
+                      margin: 0;
+                      font-weight: bold;
+                      font-size: 20px;
+                      color: black;
+                    "
+                  >
+                    KEMENTERIAN AGRARIA DAN TATA RUANG/<br />BADAN PERTANAHAN
+                    NASIONAL <br />
+                    KOTA TOMOHON
+                  </h3>
+                  <p style="margin: 0; font-size: 12px">
+                    JL. POLRES PINARAS TOMOHON - 95431, EMAIL:
+                    KOT-TOMOHON@ATRBPN.GO.ID<br />
+                    TOMOHON Telp. 04313155556
+                  </p>
+                </div>
+              </div>
+
+              <h4 style="text-align: center; font-size: 16px">
+                SURAT TUGAS PENGUKURAN
+              </h4>
+              <p style="text-align: center">
+                Nomor: <span id="p_nomor">-</span>
+              </p>
+              <p>Dengan ini Kepala Kantor menugaskan kepada :</p>
+
+              <ol style="padding-left: 15px">
+                <li>
+                  Petugas Ukur <span style="margin-left: 100px">:</span>
+                  <ol type="a" style="padding-left: 15px">
+                    <li>
+                      <table
+                        style="
+                          width: 95%;
+                          border-collapse: collapse;
+                          border: 1px solid #000;
+                        "
+                      >
+                        <thead>
+                          <tr style="text-align: center">
+                            <th style="border: 1px solid #000; padding: 4px">
+                              No.
+                            </th>
+                            <th style="border: 1px solid #000; padding: 4px">
+                              Nama / NIP
+                            </th>
+                            <th style="border: 1px solid #000; padding: 4px">
+                              Pangkat / Golongan
+                            </th>
+                            <th style="border: 1px solid #000; padding: 4px">
+                              Jabatan
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody id="preview_petugas">
+                          <tr>
+                            <td
+                              colspan="4"
+                              style="text-align: center; padding: 4px"
+                            >
+                              Belum ada data
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </li>
+                    <li>
+                      Dengan tugas<span style="margin-left: 90px">:</span>
+                      <span id="p_isi">-</span>
+                    </li>
+                  </ol>
+                </li>
+
+                <li>
+                  Lokasi dan Volume Kegiatan :
+                  <ol type="a" style="padding-left: 15px">
+                    <li>
+                      Lokasi <span style="margin-left: 128px">:</span>
+                      <span id="p_lokasi">-</span>
+                    </li>
+                    <li>
+                      Volume <span style="margin-left: 122px">:</span>
+                      <span id="p_volume">-</span>
+                    </li>
+                  </ol>
+                </li>
+
+                <li>
+                  Waktu :
+                  <ol type="a" style="padding-left: 15px">
+                    <li>
+                      Mulai Tanggal <span style="margin-left: 82px">:</span>
+                      <span id="p_mulai">-</span>
+                    </li>
+                    <li>
+                      Sampai Tanggal <span style="margin-left: 73px">:</span>
+                      <span id="p_selesai">-</span>
+                    </li>
+                  </ol>
+                </li>
+
+                <li>
+                  Biaya dibebankan pada :
+                  <ol type="a" style="padding-left: 15px">
+                    <li>
+                      DI <span style="margin-left: 153px">:</span>
+                      <span id="DI">-</span>
+                    </li>
+                    <li>
+                      DI <span style="margin-left: 153px">:</span>
+                      <span id="DII">-</span>
+                    </li>
+                  </ol>
+                </li>
+
+                <li>Hasil Pelaksanaan Tugas supaya dilaporkan.</li>
+              </ol>
+
+              <p>
+                Demikian Surat Tugas ini dibuat untuk dilaksanakan dengan penuh
+                tanggung jawab dan dipergunakan sebagaimana mestinya.
+              </p>
+
+              <div style="text-align: right; margin-top: 40px">
+                <p>Tomohon, <span id="p_tanggal">-</span></p>
+                <p>Kepala Kantor</p>
+                <br /><br />
+                <p style="text-decoration: underline">
+                  <strong>Nama Kepala</strong>
+                </p>
+                <p>NIP. 123456789</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  function addPetugas() {
+    const wrapper = document.getElementById("petugas-wrapper");
+    const item = document.createElement("div");
+    item.className = "row g-2 mb-2 petugas-item";
+    item.innerHTML = `
+        <div class="col-6">
+            <input type="text" name="nama_nip[]" class="form-control" placeholder="Nama / NIP">
+        </div>
+        <div class="col-3">
+            <input type="text" name="pangkat[]" class="form-control" placeholder="Pangkat / Gol">
+        </div>
+        <div class="col-3">
+            <input type="text" name="jabatan[]" class="form-control" placeholder="Jabatan">
+        </div>
+    `;
+    wrapper.appendChild(item);
+    item.querySelectorAll("input").forEach((input) => {
+      input.addEventListener("input", updatePreview);
+    });
+  }
+
+  function bindLiveUpdate() {
+    document
+      .querySelectorAll("#formSurat input, #formSurat textarea")
+      .forEach((el) => {
+        el.addEventListener("input", updatePreview);
+      });
+  }
+
+  function updatePreview() {
+    const f = document.forms["formSurat"];
+    document.getElementById("p_nomor").innerText = f.nomor.value || "-";
+    document.getElementById("p_tanggal").innerText = f.tanggal.value || "-";
+    document.getElementById("p_isi").innerText = f.isi.value || "-";
+    document.getElementById("p_lokasi").innerText = f.lokasi.value || "-";
+    document.getElementById("p_volume").innerText = f.volume.value || "-";
+    document.getElementById("p_mulai").innerText = f.mulai?.value || "-";
+    document.getElementById("p_selesai").innerText = f.selesai?.value || "-";
+    document.getElementById("DI").innerText = f.di1?.value || "-";
+    document.getElementById("DII").innerText = f.di2?.value || "-";
+
+    const tbody = document.getElementById("preview_petugas");
+    tbody.innerHTML = "";
+    const namaNip = document.getElementsByName("nama_nip[]");
+    const pangkat = document.getElementsByName("pangkat[]");
+    const jabatan = document.getElementsByName("jabatan[]");
+
+    let found = false;
+    for (let i = 0; i < namaNip.length; i++) {
+      if (!namaNip[i].value) continue;
+      found = true;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+            <td style="border: 1px solid #000; text-align:center; padding: 4px;">${
+              i + 1
+            }</td>
+            <td style="border: 1px solid #000; padding: 4px;">${
+              namaNip[i].value
+            }</td>
+            <td style="border: 1px solid #000; padding: 4px;">${
+              pangkat[i].value
+            }</td>
+            <td style="border: 1px solid #000; padding: 4px;">${
+              jabatan[i].value
+            }</td>
+        `;
+      tbody.appendChild(tr);
+    }
+
+    if (!found) {
+      tbody.innerHTML =
+        '<tr><td colspan="4" style="text-align:center; padding: 4px;">Belum ada data</td></tr>';
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindLiveUpdate();
+    updatePreview();
+  });
+</script>

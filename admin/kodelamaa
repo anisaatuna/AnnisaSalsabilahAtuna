@@ -1,0 +1,175 @@
+  <!-- KANAN: PREVIEW -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body" style="background: #fff; min-height: 500px">
+                        <div id="previewSurat" style="font-family: 'Times New Roman'; color: #000">
+                            <div
+                                style="display: flex; align-items: center; gap: 1px; border-bottom: 3px double #000; padding-bottom: 5px; margin-bottom: 15px;">
+                                <img src="./assets/surat/logo_bpn.png" alt="Logo ATR/BPN" style="height: 80px;" />
+
+                                <span style="text-align: center; width: 100%; display: inline-block; line-height: 1.1;">
+                                    <span style="font-weight: bold; font-size: 19px; color: black;">
+                                        KEMENTERIAN AGRARIA DAN TATA RUANG/
+                                    </span><br />
+                                    <span style="font-weight: bold; font-size: 19px; color: black;">
+                                        BADAN PERTANAHAN NASIONAL
+                                    </span><br />
+                                    <span style="font-weight: bold; font-size: 13px; color: black;">
+                                        KANTOR PERTANAHAN KOTA TOMOHON<br />
+                                        PROVINSI SULAWESI UTARA
+                                    </span><br />
+                                    <span style="font-size: 12px;">
+                                        Jl. Polres Pinaras Tomohon - 95431 <span style="font-style:italic;">email:
+                                            kot-tomohon@atrbpn.go.id,
+                                            website:
+                                            https://kot-tomohon.atrbpn.go.id/</span>
+                                    </span>
+                                </span>
+                            </div>
+
+                            <h4 style="text-align: center; font-size: 16px; color:black">
+                                SURAT TUGAS PENGUKURAN
+                            </h4>
+                            <p style="text-align: center">
+                                Nomor: <span id="p_nomor">-</span>
+                            </p>
+                            <p>Dengan ini Kepala Kantor menugaskan kepada :</p>
+
+                            <ol style="padding-left: 15px">
+                                <li>
+                                    Petugas Ukur <span style="margin-left: 100px">:</span>
+                                    <ol type="a" style="padding-left: 15px">
+                                        <li>
+                                            <table
+                                                style="width: 95%; border-collapse: collapse; border: 1px solid #000;">
+                                                <thead>
+                                                    <tr style="text-align: center">
+                                                        <th style="border: 1px solid #000; padding: 4px">
+                                                            No.
+                                                        </th>
+                                                        <th style="border: 1px solid #000; padding: 4px">
+                                                            Nama / NIP
+                                                        </th>
+                                                        <th style="border: 1px solid #000; padding: 4px">
+                                                            Pangkat / Golongan
+                                                        </th>
+                                                        <th style="border: 1px solid #000; padding: 4px">
+                                                            Jabatan
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="preview_petugas">
+                                                    <tr>
+                                                        <td colspan="4" style="text-align: center; padding: 4px">
+                                                            Belum ada data
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </li>
+                                        <li>
+                                            Dengan tugas<span style="margin-left: 90px">:</span>
+                                            <span id="p_isi">-</span>
+                                        </li>
+                                    </ol>
+                                </li>
+
+                                <li>
+                                    Lokasi dan Volume Kegiatan :
+                                    <ol type="a" style="padding-left: 15px">
+                                        <li>
+                                            Lokasi <span style="margin-left: 128px">:</span>
+                                            <span id="p_lokasi">-</span>
+                                        </li>
+                                        <li>
+                                            Volume <span style="margin-left: 122px">:</span>
+                                            <span id="p_volume">-</span>
+                                        </li>
+                                    </ol>
+                                </li>
+
+                                <li>
+                                    Waktu :
+                                    <ol type="a" style="padding-left: 15px">
+                                        <li>
+                                            Mulai Tanggal <span style="margin-left: 82px">:</span>
+                                            <span id="p_mulai">-</span>
+                                        </li>
+                                        <li>
+                                            Sampai Tanggal <span style="margin-left: 73px">:</span>
+                                            <span id="p_selesai">-</span>
+                                        </li>
+                                    </ol>
+                                </li>
+
+                                <li>
+                                    Biaya dibebankan pada :
+                                    <ol type="a" style="padding-left: 15px">
+                                        <li>
+                                            DI <span style="margin-left: 153px">:</span>
+                                            <span id="DI">-</span>
+                                        </li>
+                                        <li>
+                                            DI <span style="margin-left: 153px">:</span>
+                                            <span id="DII">-</span>
+                                        </li>
+                                    </ol>
+                                </li>
+
+                                <li>Hasil Pelaksanaan Tugas supaya dilaporkan.</li>
+                            </ol>
+
+                            <p>
+                                Demikian Surat Tugas ini dibuat untuk dilaksanakan dengan penuh
+                                tanggung jawab dan dipergunakan sebagaimana mestinya.
+                            </p>
+
+                            <!-- Tambahan Akhir Surat (Setelah Kalimat Penutup) -->
+                            <div
+                                style="margin-top: 50px; display: flex; justify-content: space-between; font-size: 13px;">
+                                <!-- KIRI -->
+                                <div style="width: 45%;">
+                                    <div style="margin-top: 65px;">
+                                        <p style="margin: 0;">Bahwa benar Petugas Ukur telah datang<br>ke lokasi<br>Pada
+                                            Tanggal</p>
+                                    </div>
+                                    <div style="margin-top: 85px;">
+                                        <p style="margin: 0;">Mengetahui</p>
+                                        <p style="margin: 0;">Nama Pemohon: <strong><span
+                                                    id="p_pemohon">-</span></strong></p>
+                                    </div>
+                                </div>
+                                <!-- KANAN -->
+                                <div style="width: 50%; text-align: left;">
+                                    <table style="width: 100%; font-size: 13px;">
+                                        <tr>
+                                            <td style="width: 40%;">Dikeluarkan di</td>
+                                            <td>: <span id="p_dikeluarkan">-</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Pada Tanggal</td>
+                                            <td>: <span id="p_tgl_dikeluarkan">-</span></td>
+                                        </tr>
+                                    </table>
+
+                                    <hr style="border: 1px solid #000; margin: 10px 0;">
+
+                                    <div style="text-align: center;">
+                                        <p style="margin: 0;">Atas Nama Kepala Kantor Pertanahan</p>
+                                        <p style="margin: 0;">Kota Tomohon</p>
+                                        <p style="margin: 0;">Kepala Seksi Survei dan Pemetaan</p>
+
+                                        <div style="margin-top: 111px;">
+                                            <hr
+                                                style="border: 1px solid #000; margin: 10px auto 4px auto; width: 100%;">
+                                            <p style="margin: 0;"><strong><span id="p_pejabat">-</span></strong></p>
+                                            <p style="margin: 0;">NIP : <span id="p_nip_pejabat">-</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
